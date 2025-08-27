@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>WAKA • ULTIMATE — эксклюзивный каталог</title>
+<meta name="description" content="Эксклюзивный стильный каталог WAKA — реальные вкусы на русском. Самая крутая страница: анимации, лайки, фильтры, 18+." />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#04040a; --bg2:#081026;
+  --neon1:#7c5cff; --neon2:#33ffd1; --accent:#ff6bcb;
+  --glass: rgba(255,255,255,.04);
+  --muted: #97a0b8;
+  --card-radius:18px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,Arial;
+  background: radial-gradient(1000px 500px at 10% 10%, rgba(124,92,255,.06), transparent),
+              radial-gradient(800px 400px at 90% 30%, rgba(51,255,209,.03), transparent),
+              linear-gradient(180deg,var(--bg1),var(--bg2));
+  color:#e8eef8; -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* header */
+.header{max-width:1200px;margin:18px auto;padding:18px 20px;display:flex;align-items:center;gap:12px}
+.logo{width:56px;height:56px;border-radius:14px;background:conic-gradient(from 180deg,var(--neon1),var(--neon2));box-shadow:0 10px 30px rgba(124,92,255,.18);display:flex;align-items:center;justify-content:center;font-weight:800;font-family:Orbitron,Inter}
+.brand-title{font-weight:800;font-size:18px;letter-spacing:0.6px}
+.header .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+
+/* hero */
+.hero{max-width:1200px;margin:0 auto;padding:6px 20px 18px;display:flex;gap:16px;align-items:center}
+.hero .lead{flex:1}
+.hero h1{font-family:Orbitron,Inter;font-size:28px;margin:6px 0 6px;color:linear-gradient(90deg,var(--neon1),var(--neon2))}
+.lead p{color:var(--muted);margin:0}
+
+/* controls */
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.input,select{background:var(--glass);border:1px solid rgba(255,255,255,.06);padding:10px 12px;border-radius:12px;color:inherit;min-width:160px;outline:none}
+.btn{padding:10px 12px;border-radius:12px;border:none;cursor:pointer;font-weight:800;background:linear-gradient(135deg,var(--neon2),#a1ffdd);color:#041021}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.06);color:var(--muted)}
+
+/* grid */
+.grid-wrap{max-width:1200px;margin:18px auto;padding:8px 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+
+/* card */
+.card{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));border-radius:var(--card-radius);overflow:hidden;padding:12px;border:1px solid rgba(255,255,255,.06);backdrop-filter: blur(6px);transform:translateY(12px) scale(.98);opacity:0;transition:all .6s cubic-bezier(.2,.8,.2,1)}
+.card.revealed{transform:none;opacity:1}
+.card .cover{height:120px;border-radius:12px;background:linear-gradient(135deg, rgba(124,92,255,.12), rgba(51,255,209,.06));position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;padding:10px}
+.card .badge{font-weight:800;font-size:12px;background:rgba(255,255,255,.04);padding:6px 8px;border-radius:999px}
+.card .title{font-weight:800;margin-top:8px;font-size:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.flavors{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.flavor{padding:8px 10px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.01));border:1px solid rgba(255,255,255,.04);font-size:13px;cursor:default;transition:all .15s}
+.flavor:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(124,92,255,.08)}
+
+/* actions */
+.actions{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:12px}
+.tg{background:linear-gradient(135deg,#5eead4,#a7f3d0);color:#041021;padding:10px 12px;border-radius:12px;text-decoration:none;font-weight:800}
+.copy{background:transparent;border:1px solid rgba(255,255,255,.06);padding:10px 12px;border-radius:12px;color:var(--muted);font-weight:800}
+.fav{background:transparent;border:none;color:var(--muted);font-size:18px;cursor:pointer}
+
+/* neon outline on hover */
+.card:hover{box-shadow:0 30px 80px rgba(51,255,209,.06), inset 0 1px 0 rgba(255,255,255,.02);transform:translateY(-6px) scale(1.01)}
+
+/* small utility */
+.center{text-align:center}
+.footer{padding:34px 20px;color:var(--muted);text-align:center}
+
+/* age modal fancy */
+.age{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(2,6,23,.85),rgba(2,6,23,.9));z-index:99;backdrop-filter: blur(8px)}
+.modal{width:min(520px,92vw);background:linear-gradient(180deg,#071028,#091430);border-radius:16px;padding:22px;border:1px solid rgba(255,255,255,.06);box-shadow:0 30px 80px rgba(7,10,30,.8);text-align:center}
+.modal h3{font-family:Orbitron,Inter;margin:6px 0 8px}
+.modal p{color:var(--muted)}
+
+/* favorite star active */
+.star--active{color:gold;filter:drop-shadow(0 6px 18px rgba(255,215,0,.12));}
+
+/* small toast */
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:28px;background:#051026;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.06);opacity:0;transition:all .3s}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* floating particles */
+.particles{position:fixed;inset:0;pointer-events:none;mix-blend-mode:screen;z-index:0}
+.particles svg{width:100%;height:100%}
+
+/* responsive tweaks */
+@media (max-width:540px){
+  .hero h1{font-size:22px}
+  .logo{width:46px;height:46px}
+  .card .cover{height:100px}
+}
+</style>
+</head>
+<body>
+<div class="particles" aria-hidden="true">
+  <!-- subtle svg gradient waves -->
+  <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#7c5cff" stop-opacity="0.08"/><stop offset="1" stop-color="#33ffd1" stop-opacity="0.04"/></linearGradient>
+    </defs>
+    <rect width="800" height="600" fill="url(#g1)"></rect>
+  </svg>
+</div>
+
+<header class="header">
+  <div class="logo">W</div>
+  <div>
+    <div class="brand-title">WAKA • ULTIMATE</div>
+    <div style="color:var(--muted);font-size:13px">Эксклюзивный каталог — реальные вкусы, уникальный дизайн</div>
+  </div>
+  <div class="right">
+    <button class="btn ghost" id="themeToggle">Тема</button>
+    <a class="btn" href="https://t.me/neitralo" target="_blank">Связаться</a>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <div class="lead">
+    <h1>Каталог WAKA — эксклюзивная версия</h1>
+    <p class="lead">Самая яркая и современная витрина: переводы вкусов на русский, лайки, фильтры, анимации и защита 18+.</p>
+
+    <div class="controls" style="margin-top:10px">
+      <input id="q" class="input" placeholder="Поиск: модель или вкус (например — арбуз, манго)" />
+      <select id="puffs" class="input">
+        <option value="">Пыхи — все</option>
+        <option value="<=1000">до 1000</option>
+        <option value="1001-3000">1001–3000</option>
+        <option value="3001-8000">3001–8000</option>
+        <option value="8001-15000">8001–15000</option>
+        <option value=">15000">больше 15000</option>
+      </select>
+      <select id="nic" class="input">
+        <option value="">Никотин — любой</option>
+        <option value="2%">2%</option>
+        <option value="3%">3%</option>
+        <option value="5%">5%</option>
+        <option value="18mg">18mg</option>
+        <option value="20mg">20mg</option>
+      </select>
+      <button class="btn copy" id="copyTag" data-copy="@neitralo">Скопировать тег @neitralo</button>
+    </div>
+  </div>
+</section>
+
+<main class="grid-wrap">
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer class="footer">
+  <div>18+ Только для совершеннолетних. Информация представлена в ознакомительных целях.</div>
+  <div style="margin-top:8px;color:var(--muted)">Telegram: <strong>@neitralo</strong></div>
+</footer>
+
+<!-- age modal -->
+<div class="age" id="age">
+  <div class="modal">
+    <h3>Вам уже исполнилось 18 лет?</h3>
+    <p>На сайте информация о никотинсодержащей продукции. Подтвердите, пожалуйста, возраст.</p>
+    <div style="margin-top:14px">
+      <button id="ageYes" class="btn" style="margin-right:8px">Да, мне 18+</button>
+      <button id="ageNo" class="btn ghost">Нет</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Скопировано</div>
+
+<script>
+/* Data: расширенный список моделей — реальные вкусы переведены на русский */
+const MODELS = [
+  {name:"WAKA Smash 6000", puffs:6000, nicotine:["5%"], flavors:["Арбуз лёд","Алоэ виноград","Яблоко","Банан кокос","Ежевика","Вишня лайм","Свежая мята","Личи апельсин","Манго дыня","Ананас банан дыня","Клубника виноград","Клубника манго"], tags:["mesh","USB‑C","12 мл"]},
+  {name:"WAKA soPro PA7000", puffs:7000, nicotine:["5%"], flavors:["Арбуз лёд","Черника-малина","Малина-арбуз","Клубника виноград","Клубника взрыв","Ежевика","Манго персик","Мятный лимон","Фруктовая радуга","Личи взрыв"], tags:["USB‑C","14 мл"]},
+  {name:"WAKA soPro PA10000", puffs:10000, nicotine:["5%","20mg (CA)"], flavors:["Арбуз лёд","Клубника киви","Черника малина","Малина арбуз","Клубника банан","Арбуз киви","Персиковый лёд"], tags:["USB‑C","18 мл","индикатор"]},
+  {name:"WAKA soPro 20000", puffs:20000, nicotine:["2%"], flavors:["Минеральная вода","Капучино","Черника-вишня-клюква","Сакура виноград","Тройная ягода","Ежевика-черника-малина","Клубника виноград","Энергетик-черная смородина","Малиновая кола"], tags:["DualMesh","850 мАч"]},
+  {name:"WAKA Solo 1800", puffs:1800, nicotine:["20mg","18mg"], flavors:["Ананас","Вишня","Свежая мята","Клубника лёд","Манго апельсин","Черника мечта","Клубника банан","Клубника манго","Банан лёд","Йогурт сливочный"], tags:["компакт"]},
+  {name:"WAKA Solo 3000 (Solo 2)", puffs:3000, nicotine:["18mg"], flavors:["Черника","Виноград","Мята","Смешанные ягоды","Клубника","Табак","Тройное манго","Капучино","Кокосовая вода","Розовый лимонад","Киви-пассион-гуава"], tags:["яркие вкусы"]},
+  {name:"WAKA 15000 (15K)", puffs:15000, nicotine:["2%"], flavors:["Мята лёд","Манго лёд","Вишня лёд","Клубника киви","Черника кислая малина","Арбуз лёд","Алоэ виноград лёд","Манго смузи","Киви-пассион-гуaва","Персик лёд","Смешанные ягоды","Зелёное яблоко лёд","Капучино"], tags:["долгоиграющий"]},
+  {name:"WAKA Heavy Hitter 30000", puffs:30000, nicotine:["2%"], flavors:["Майами мятный лёд","Белый виноград лёд","Зелёное яблоко","Кислое яблоко","Манго лимонад","Персик","Тропический микс"], tags:["Heavy Hitter","DualMesh"]},
+  {name:"WAKA DUO 28000", puffs:28000, nicotine:["2%"], flavors:["Двойной манго","Двойная ягода","Клубнично-киви микс","Лимонная свежесть"], tags:["DUO","две секции"]},
+  {name:"WAKA Mini 500", puffs:500, nicotine:["20mg"], flavors:["Клубника","Ваниль","Табак"], tags:["мини","компакт"]},
+  {name:"WAKA ProMax 12000", puffs:12000, nicotine:["2%"], flavors:["Манго апельсин","Арбуз лимон","Черника-кола","Капучино"], tags:["ProMax","USB‑C"]}
+];
+
+/* utilities */
+const grid = document.getElementById('grid');
+const q = document.getElementById('q');
+const puffs = document.getElementById('puffs');
+const nic = document.getElementById('nic');
+const toast = document.getElementById('toast');
+const copyTagBtn = document.getElementById('copyTag');
+
+function el(tag, cls){ const e = document.createElement(tag); if(cls) e.className = cls; return e; }
+
+/* render cards */
+function card(m, idx){
+  const c = el('article','card');
+  c.innerHTML = `
+    <div class="cover" data-idx="${idx}">
+      <div class="badge">${m.puffs.toLocaleString()} пых</div>
+      <div style="opacity:.9">${m.tags.map(t=>`<span class="chip">${t}</span>`).join('')}</div>
+    </div>
+    <div class="title">${m.name}</div>
+    <div class="chips">${m.tags.map(t=>`<span class="chip">${t}</span>`).join('')}</div>
+    <div class="flavors">${m.flavors.map(f=>`<span class="flavor" title="${f}">${f}</span>`).join('')}</div>
+    <div class="actions">
+      <a class="tg" href="https://t.me/neitralo?text=${encodeURIComponent('Привет! Хочу '+m.name)}" target="_blank">Купить в Telegram</a>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="copy copy-btn" data-copy="@neitralo">Скопировать</button>
+        <button class="fav" title="Добавить в избранное" data-idx="${idx}">☆</button>
+      </div>
+    </div>
+  `;
+  // gradient background per card for variety
+  const grd = `radial-gradient(400px 120px at 10% 10%, rgba(124,92,255,.12), transparent 40%), radial-gradient(360px 100px at 90% 10%, rgba(51,255,209,.06), transparent 40%), linear-gradient(135deg,#071026,#07102a)`;
+  c.querySelector('.cover').style.background = grd;
+  return c;
+}
+
+function render(){
+  grid.innerHTML = '';
+  const txt = q.value.trim().toLowerCase();
+  const pr = puffs.value;
+  const nr = nic.value;
+  MODELS.filter(m=>{
+    const matchTxt = !txt || m.name.toLowerCase().includes(txt) || m.flavors.some(f=>f.toLowerCase().includes(txt));
+    const matchPuffs = !pr || (
+      pr === '<=1000' && m.puffs <= 1000 ||
+      pr === '1001-3000' && m.puffs>=1001 && m.puffs<=3000 ||
+      pr === '3001-8000' && m.puffs>=3001 && m.puffs<=8000 ||
+      pr === '8001-15000' && m.puffs>=8001 && m.puffs<=15000 ||
+      pr === '>15000' && m.puffs>15000
+    );
+    const matchNic = !nr || m.nicotine.some(n=>n.includes(nr));
+    return matchTxt && matchPuffs && matchNic;
+  }).forEach((m,i)=> grid.appendChild(card(m,i)));
+
+  // reveal on scroll
+  const io = new IntersectionObserver((ents)=>{ ents.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('revealed'); io.unobserve(en.target); } });},{threshold:0.12});
+  document.querySelectorAll('.card').forEach(c=> io.observe(c));
+
+  // attach copy and fav handlers
+  document.querySelectorAll('.copy-btn').forEach(b=> b.onclick = async ()=>{ try{ await navigator.clipboard.writeText(b.dataset.copy); showToast('Скопировано: ' + b.dataset.copy);}catch{showToast('Не удалось скопировать');}});
+  document.querySelectorAll('.fav').forEach(btn=>{
+    const idx = btn.dataset.idx;
+    const favs = JSON.parse(localStorage.getItem('waka_favs')||'{}');
+    if(favs[idx]) btn.classList.add('star--active'), btn.textContent='★'; else btn.textContent='☆';
+    btn.onclick = ()=>{
+      const favs = JSON.parse(localStorage.getItem('waka_favs')||'{}');
+      if(favs[idx]){ delete favs[idx]; btn.classList.remove('star--active'); btn.textContent='☆'; showToast('Удалено из избранного') }
+      else{ favs[idx]=true; btn.classList.add('star--active'); btn.textContent='★'; showToast('Добавлено в избранное') }
+      localStorage.setItem('waka_favs', JSON.stringify(favs));
+    };
+  });
+}
+
+/* fancy confetti */
+function confetti(target){
+  try{
+    const rect = target.getBoundingClientRect();
+    for(let i=0;i<18;i++){
+      const p = document.createElement('span');
+      p.style.position='fixed'; p.style.left = (rect.left+rect.width/2)+'px'; p.style.top = (rect.top+rect.height/2)+'px';
+      p.style.width='8px'; p.style.height='8px'; p.style.borderRadius='2px';
+      p.style.background = ['#7c5cff','#33ffd1','#ffa8d6','#b084ff'][i%4];
+      p.style.zIndex=120; document.body.appendChild(p);
+      const dx = (Math.random()*2-1)*160; const dy = -40 - Math.random()*220; const rot = Math.random()*360;
+      p.animate([{transform:'translate(0,0) rotate(0deg)', opacity:1},{transform:`translate(${dx}px,${dy}px) rotate(${rot}deg)`, opacity:0}],{duration:600+Math.random()*600}).onfinish=()=>p.remove();
+    }
+  }catch(e){}
+}
+
+/* toast */
+function showToast(t){ toast.textContent = t; toast.classList.add('show'); setTimeout(()=>toast.classList.remove('show'),1200); }
+
+/* age gate */
+const ageModal = document.getElementById('age');
+const ageYes = document.getElementById('ageYes');
+const ageNo = document.getElementById('ageNo');
+ageYes.addEventListener('click', ()=>{ try{ localStorage.setItem('waka_age18','yes') }catch{}; ageModal.style.display='none'; showToast('Приятного просмотра') });
+ageNo.addEventListener('click', ()=>{ alert('Доступ запрещён'); window.location.href='https://www.google.com' });
+try{ if(localStorage.getItem('waka_age18')==='yes') ageModal.style.display='none' }catch{}
+
+/* copy tag main */
+copyTagBtn.addEventListener('click', async ()=>{ try{ await navigator.clipboard.writeText(copyTagBtn.dataset.copy); showToast('Скопировано: ' + copyTagBtn.dataset.copy); confetti(copyTagBtn) }catch{ showToast('Не удалось скопировать') } });
+
+/* theme toggle */
+document.getElementById('themeToggle').addEventListener('click', ()=>{
+  const is = document.documentElement.classList.toggle('light');
+  if(is){
+    document.documentElement.style.setProperty('--bg1','#f6f8ff'); document.documentElement.style.setProperty('--bg2','#eef2ff');
+    document.documentElement.style.setProperty('--neon1','#5b21b6'); document.documentElement.style.setProperty('--neon2','#06b6d4');
+    document.documentElement.style.setProperty('--muted','#334155');
+    document.body.style.color='#061025';
+  } else {
+    document.documentElement.style.removeProperty('--bg1'); document.documentElement.style.removeProperty('--bg2');
+    document.documentElement.style.removeProperty('--neon1'); document.documentElement.style.removeProperty('--neon2');
+    document.documentElement.style.removeProperty('--muted');
+    document.body.style.color='';
+  }
+});
+
+/* initial render and events */
+q.addEventListener('input', render);
+puffs.addEventListener('change', render);
+nic.addEventListener('change', render);
+render();
+
+// nice tiny animation: hover glow following pointer
+document.addEventListener('pointermove', e=>{
+  const els = document.elementsFromPoint(e.clientX, e.clientY);
+  const cov = els.find(x=> x.classList && x.classList.contains('cover'));
+  document.querySelectorAll('.cover').forEach(c=> c.style.boxShadow='none');
+  if(cov) cov.style.boxShadow = '0 30px 90px rgba(124,92,255,.14)';
+});
+
+</script>
+</body>
+</html>
